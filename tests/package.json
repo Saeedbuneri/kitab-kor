@@ -1,0 +1,6 @@
+{
+  "name": "kitab-kor-tests",
+  "private": true,
+  "scripts": { "test": "node site.test.js && node admin.test.js && node demo.test.js" },
+  "dependencies": { "puppeteer-core": "*" }
+}

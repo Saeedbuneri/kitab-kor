@@ -1,0 +1,8 @@
+# installed again with "npm install" in tests
+node_modules/
+__pycache__/
+# automatic copies made by the admin page
+backups/
+# Excel's temporary lock file
+~$*
+*.tmp

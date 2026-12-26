@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kitab Kor admin</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Alegreya+Sans:wght@400;500;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css">
+<style>
+body{padding-bottom:0}main.desk{background:none}.top{justify-content:space-between}.top .go{color:#fff;text-decoration:underline}
+.desk{width:100%;max-width:1240px;margin:auto;padding:28px 24px 60px;display:grid;grid-template-columns:1fr 430px;gap:44px;align-items:start}
+.desk h1{font-size:2.1rem}.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+.tabs{display:flex;gap:8px;margin:14px 0 4px}.tabs button{min-height:44px;padding:0 14px;border:1.5px solid #7e87a8;border-radius:8px;background:#fff;color:var(--ink);font-weight:600}.tabs [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.rows{list-style:none;margin:10px 0 0;padding:0}.rows button{width:100%;display:grid;grid-template-columns:40px 1fr auto;gap:14px;align-items:center;min-height:72px;padding:6px 10px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left}
+.rows button:hover{background:var(--mist)}.rows [aria-current]{background:var(--mist);box-shadow:inset 4px 0 var(--gold)}
+.rows img,.rows i{width:40px;height:60px;object-fit:cover;border-radius:2px;background:var(--mist)}.rows i{border:1.5px dashed #7e87a8}
+.rows b,.rows em{display:block;font-style:normal;line-height:1.35}.rows em{color:var(--soft)}.rows .p{text-align:right;white-space:nowrap}
+.panel{position:sticky;top:86px;background:var(--mist);border-radius:10px;padding:24px;max-height:calc(100vh - 104px);overflow:auto}.panel h2{margin-bottom:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel .field{margin-bottom:14px}
+.photo{display:flex;gap:16px;align-items:center;padding:12px;border:2px dashed #7e87a8;border-radius:8px;background:#fff;margin-bottom:16px;cursor:pointer}.photo:hover,.photo.over{border-color:var(--lapis);background:#f7f9ff}.photo:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.photo img{width:64px;height:96px;object-fit:cover;border-radius:3px}.photo img[hidden]{display:none}.photo input{position:absolute;opacity:0;width:1px;height:1px}.photo strong{display:block}
+.msg{margin:0 0 14px;padding:12px 14px;border-radius:8px;font-weight:600}.msg.bad{background:#fbe9ec;color:#8a1c31}.msg.ok{background:#dff3e4;color:#0a5f33}.msg:empty{display:none}
+.panel .acts{position:sticky;bottom:-24px;margin:18px -24px -24px;padding:14px 24px;background:var(--mist);border-top:1px solid #c9d2ea;align-items:center}#v-sale form{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-top:12px}#v-sale .field{margin:0}
+@media (max-width:900px){.desk{grid-template-columns:1fr}.panel{position:static;max-height:none;order:-1}}
+.views{display:flex;gap:4px}.views button{min-height:44px;padding:0 16px;border:0;border-bottom:3px solid transparent;background:none;color:#fff;font-weight:600}.views [aria-current]{border-color:var(--gold)}
+.rows .dot{width:40px;height:40px;border:0;border-radius:6px}.rows .gone{color:#8a1c31;font-weight:700}.tick{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600}.tick input{width:22px;height:22px}
+.subrow{display:grid;grid-template-columns:1fr 70px;gap:12px;align-items:center;margin-bottom:8px}.subrow input{width:100%;min-height:44px;padding:0 12px;border:1.5px solid #7e87a8;border-radius:8px;background:#fff}.subrow span{color:var(--soft)}input[type=color]{width:100%;height:48px;padding:4px}
+fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:700;margin-bottom:4px}fieldset p{margin:0 0 10px;color:var(--soft)}[hidden]{display:none!important}.wide{grid-template-columns:1fr}
+</style>
+</head>
+<body>
+<header class="top"><span class="brand">Kitab Kor admin</span><nav class="views" aria-label="Admin"><button data-view="books">Books</button><button data-view="cats">Categories</button><button data-view="sale">Sale</button></nav><a class="go" id="site" href="../" target="site">See the website</a></header>
+<aside class="trial" id="trial" aria-label="Practice copy" hidden>Practice copy. Try anything: your changes stay in this browser and never reach the real shop. <button type="button" class="link" id="reset">Start again</button></aside>
+<main class="desk" hidden>
+  <section><div id="v-books"><div class="bar"><h1>Books</h1><button class="btn" id="new">Add a book</button></div>
+    <label class="field">Find a book<input type="search" id="q" autocomplete="off"></label>
+    <div class="tabs" role="group" aria-label="Show"><button data-tab="all"></button><button data-tab="cover"></button><button data-tab="gone"></button><button data-tab="sort"></button></div>
+    <ul class="rows" id="rows"></ul><button class="btn line more" id="more">Show more books</button></div>
+    <div id="v-cats"><div class="bar"><h1>Categories</h1><button class="btn" id="newcat">Add a category</button></div><ul class="rows" id="catrows"></ul></div>
+    <section id="v-sale"><h1>Sale prices</h1><p id="saletext"></p><form id="sale"><label class="field">Last day of the sale<input type="date" name="date"></label><button class="btn line">Save the date</button><button type="button" class="link" id="endsale">End the sale now</button></form><p class="msg" id="salemsg" role="status"></p></section>
+  </section>
+  <section class="panel" aria-labelledby="ftitle"><h2 id="ftitle" tabindex="-1"></h2><p class="msg" id="msg" role="status"></p>
+    <form id="form" novalidate>
+      <label class="field">Title<input name="title" dir="auto" autocomplete="off"></label>
+      <label class="field">Writer<input name="writer" dir="auto" list="writers" autocomplete="off"></label><datalist id="writers"></datalist>
+      <div class="two"><label class="field">Category<select name="category"></select></label><label class="field">Sub-category<select name="sub"></select></label></div>
+      <label class="field" id="newsub" hidden>Name of the new sub-category<input name="subname" autocomplete="off"></label>
+      <div class="two"><label class="field">Full price, Rs.<input name="full" inputmode="numeric" autocomplete="off"></label><label class="field">Sale price, Rs.<input name="sale" inputmode="numeric" autocomplete="off"></label></div>
+      <label class="photo" id="photo"><img id="pic" alt="" hidden><span><strong id="pictext"></strong>Click to choose a photo, or drop it here.</span><input type="file" name="file" accept="image/jpeg,image/png,image/webp"></label>
+      <label class="tick"><input type="checkbox" name="gone">Hide it from the website, for example when sold out</label>
+      <details><summary>More choices</summary>
+        <label class="field" id="numfield">Number in the shop's printed list, if it has one<input name="number" inputmode="numeric" autocomplete="off"></label>
+        <label class="field">Place in "Start with one of these" on the home page<select name="home"><option value="">Not shown there</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label></details>
+      <div class="acts"><button class="btn" id="save"></button><button type="button" class="link" id="remove">Remove this book</button></div>
+    </form>
+    <form id="cform" novalidate>
+      <label class="field">Name<input name="name" autocomplete="off"></label>
+      <label class="field">Pashto name<input name="native" dir="rtl" autocomplete="off"></label>
+      <div class="two"><label class="field">Books are in<select name="lang"><option value="PS">Pashto or Urdu</option><option value="EN">English</option></select></label><label class="field">Wall colour<input type="color" name="wall"></label></div>
+      <fieldset><legend>Sub-categories</legend><p>Change a name and its books follow. To join two, give them the same name. Empty the box to remove one that has no books.</p><div id="subs"></div><button type="button" class="link" id="addsub">Add a sub-category</button></fieldset>
+      <details><summary>More choices</summary><label class="field">Answer in "Help me pick" that leads here<input name="mood" list="moods" autocomplete="off"></label><datalist id="moods"></datalist></details>
+      <div class="acts"><button class="btn" id="csave"></button><button type="button" class="link" id="cremove">Remove this category</button></div>
+    </form></section>
+</main>
+<p class="desk wide" id="wait" role="status">Opening the book list…</p>
+<!-- The program on the shop's computer adds data-real to this page. Everywhere else it is a practice copy. -->
+<script>if (!('real' in document.documentElement.dataset)) document.write('<script src="../js/settings.js"><\/script><script src="list.js"><\/script><script src="demo.js"><\/script>');</script>
+<script>
+const REAL = 'real' in document.documentElement.dataset, SITE = REAL ? '../' : '../?demo', pic = b => typeof b.cover === 'string' ? b.cover : `../covers/small/${b.code}.jpg?${b.cover}`;
+const $ = s => document.querySelector(s), form = $('#form'), F = form.elements;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Pashto and Urdu keyboards type the same letter in different ways
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0654]/g, '').replace(/[يىېۍئے]/g, 'ی').replace(/[كګگ]/g, 'ک').replace(/[ۀہةھ]/g, 'ه').replace(/ښ/g, 'ش');
+let data, tab = 'all', shown = 40, now = null, photo = '', dirty = false, sure = false;
+const say = (id, text, bad) => { $(id).textContent = text; $(id).className = 'msg ' + (bad ? 'bad' : 'ok'); };
+async function post(url, body) {
+  if (!REAL) { const j = await Demo.post(url, body); data = j.data; return j.done; }
+  let r; try { r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); } catch { throw Error('The admin program is closed. Open "Open admin" again.'); }
+  const j = await r.json(); if (!r.ok) throw Error(j.error); data = j.data; return j.done;
+}
+function list() {
+  const words = norm($('#q').value).split(/\s+/).filter(Boolean), hit = data.books.filter(b => words.every(w => norm(`${b.title} ${b.writer} ${b.code} ${b.category}`).includes(w)));
+  const by = { all: hit, cover: hit.filter(b => !b.cover), gone: hit.filter(b => b.gone), sort: hit.filter(b => !b.sub) }, show = by[tab];
+  for (const [k, n] of [['all', 'All books'], ['cover', 'Need a photo'], ['gone', 'Hidden'], ['sort', 'Not sorted']]) { const t = $(`[data-tab=${k}]`); t.textContent = `${n} (${by[k].length})`; t.hidden = !by[k].length && k !== 'all' && k !== tab; }
+  document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === tab));
+  $('#rows').innerHTML = show.slice(0, shown).map(b => `<li><button data-code="${b.code}"${b.code === now ? ' aria-current="true"' : ''}>${b.cover ? `<img src="${pic(b)}" alt="" loading="lazy">` : '<i></i>'}<span><b><bdi>${esc(b.title)}</bdi></b><em><bdi>${esc(b.writer)}</bdi></em><em>${esc(b.category)}${b.sub ? ', ' + esc(b.sub) : ''}</em></span><span class="p"><b>Rs. ${b.sale ?? b.full}</b><em${b.gone ? ' class="gone">Hidden, ' + esc(b.gone) : `>Full ${b.full}`}</em></span></button></li>`).join('') || '<li><p class="msg">No book matches.</p></li>';
+  $('#more').hidden = show.length <= shown;
+}
+function subs(value = '') {
+  const s = data.subs[F.category.value] || [];
+  F.sub.innerHTML = '<option value="">Choose one</option>' + s.map(x => `<option>${esc(x)}</option>`).join('') + (F.category.value ? '<option value="+">New sub-category</option>' : ''); F.sub.value = value; $('#newsub').hidden = true; F.subname.value = '';
+}
+function open(code, keep = {}) {
+  const b = data.books.find(x => x.code === code) || { title: '', writer: '', category: '', sub: '', full: '', sale: '', home: '', ...keep }; now = b.code || null; photo = ''; dirty = sure = false;
+  F.category.innerHTML = '<option value="">Choose one</option>' + data.categories.map(c => `<option>${esc(c.name)}</option>`).join('');
+  for (const k of ['title', 'writer', 'category', 'full', 'sale', 'home']) F[k].value = b[k] ?? ''; F.gone.checked = !!b.gone; subs(b.sub); F.number.value = ''; F.file.value = '';
+  $('#ftitle').textContent = now ? 'Change this book' : 'Add a book'; $('#save').textContent = now ? 'Save changes' : 'Add to the website'; $('#remove').hidden = !now; $('#remove').textContent = 'Remove this book'; $('#numfield').hidden = !!now;
+  $('#pic').hidden = !b.cover; if (b.cover) $('#pic').src = pic(b); $('#pictext').textContent = b.cover ? 'Cover photo' : 'No cover photo yet'; $('#msg').textContent = ''; list();
+}
+const C = $('#cform').elements; let cat = null, view = 'books';
+const many = n => n === 1 ? '1 book' : n + ' books', inCat = (c, s) => data.books.filter(b => b.category === c && (s === undefined || b.sub === s)).length;
+const subRow = (s = '') => `<div class="subrow"><input data-old="${esc(s)}" value="${esc(s)}" aria-label="${s ? 'Sub-category ' + esc(s) : 'New sub-category'}" autocomplete="off"><span>${s ? many(inCat(cat, s)) : ''}</span></div>`;
+function openCat(name) {
+  const c = data.categories.find(x => x.name === name) || { name: '', native: '', lang: 'PS', wall: '#5B3A8C', mood: '' }; cat = c.name || null; dirty = sure = false;
+  for (const k of ['name', 'native', 'lang', 'mood']) C[k].value = c[k]; C.wall.value = (c.wall || '#5B3A8C').toLowerCase();
+  $('#subs').innerHTML = (data.subs[cat] || ['']).map(s => subRow(s)).join(''); $('#moods').innerHTML = [...new Set(data.categories.map(x => x.mood))].filter(Boolean).map(m => `<option value="${esc(m)}">`).join('');
+  $('#ftitle').textContent = cat ? 'Change this category' : 'Add a category'; $('#csave').textContent = cat ? 'Save changes' : 'Add the category'; $('#cremove').hidden = !cat || inCat(cat) > 0; $('#msg').textContent = '';
+  $('#catrows').innerHTML = data.categories.map(c => `<li><button data-cat="${esc(c.name)}"${c.name === cat ? ' aria-current="true"' : ''}><i class="dot" style="background:${esc(c.wall) || 'var(--mist)'}"></i><span><b>${esc(c.name)}</b><em>${esc((data.subs[c.name] || []).join(', '))}</em></span><span class="p"><b>${many(inCat(c.name))}</b></span></button></li>`).join('');
+}
+function show(v) {
+  view = v; for (const k of ['books', 'cats', 'sale']) { $('#v-' + k).hidden = k !== v; const b = $(`[data-view=${k}]`); k === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); }
+  $('.panel').hidden = v === 'sale'; form.hidden = v !== 'books'; $('#cform').hidden = v !== 'cats'; $('.desk').classList.toggle('wide', v === 'sale'); dirty = false;
+  if (v === 'books') open(null); if (v === 'cats') openCat(data.categories[0]?.name);
+}
+// after each save: what happened, and a way back
+const done = (text, link = '') => { $('#msg').className = 'msg ok'; $('#msg').innerHTML = `${esc(text)} ${link} ${data.canUndo ? '<button type="button" class="link" id="undo">Undo</button>' : ''}`; $('.panel').scrollTop = 0; };
+const leave = () => !dirty || confirm('You have changes that are not saved. Leave them?');
+function showSale() { const d = data.saleEnds, on = d && new Date(d + 'T23:59:59+05:00') > new Date(); $('#sale').date.value = d; $('#endsale').hidden = !on; $('#saletext').textContent = on ? 'The sale is on. After the last day, the website shows full prices by itself.' : 'The sale is off. The website shows full prices.'; }
+function take(file) {
+  if (!file) return; if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return say('#msg', 'Use a JPG, PNG or WEBP photo for the cover.', true);
+  const r = new FileReader(); r.onload = () => { photo = r.result; $('#pic').src = photo; $('#pic').hidden = false; $('#pictext').textContent = 'New photo, not saved yet'; dirty = true; }; r.readAsDataURL(file);
+}
+$('#rows').onclick = e => { const b = e.target.closest('[data-code]'); if (b && leave()) { open(b.dataset.code); if (innerWidth <= 900) $('.panel').scrollIntoView(); $('#ftitle').focus({ preventScroll: true }); } };
+$('#new').onclick = () => { if (leave()) { open(null); F.title.focus(); } };
+$('#q').oninput = () => { shown = 40; list(); }; $('#more').onclick = () => { shown += 40; list(); };
+$('.tabs').onclick = e => { if (e.target.dataset.tab) { tab = e.target.dataset.tab; shown = 40; list(); } };
+form.oninput = e => { if (e.target.name === 'file') return; dirty = true; if (e.target.name === 'category') subs(); if (e.target.name === 'sub') { $('#newsub').hidden = F.sub.value !== '+'; if (F.sub.value === '+') F.subname.focus(); } };
+F.file.onchange = () => take(F.file.files[0]);
+for (const n of ['dragover', 'dragleave', 'drop']) $('#photo').addEventListener(n, e => { e.preventDefault(); $('#photo').classList.toggle('over', n === 'dragover'); if (n === 'drop') take(e.dataTransfer.files[0]); });
+form.onsubmit = async e => {
+  e.preventDefault(); const empty = ['title', 'writer', 'category'].find(k => !F[k].value.trim()); if (empty) { say('#msg', { title: 'Please write the title.', writer: 'Please write the writer. If there is none, write Unknown.', category: 'Please choose a category.' }[empty], true); return F[empty].focus(); }
+  const adding = !now, sub = F.sub.value === '+' ? F.subname.value : F.sub.value;
+  if (!sub.trim()) { say('#msg', 'Please choose a sub-category.', true); return F.sub.focus(); }
+  $('#save').disabled = true; say('#msg', 'Saving…');
+  try {
+    const code = await post('/api/book', { code: now, title: F.title.value, writer: F.writer.value, category: F.category.value, sub, full: F.full.value, sale: F.sale.value, number: F.number.value, gone: F.gone.checked, home: F.home.value, cover: photo });
+    fill(); if (adding) { open(null, { category: F.category.value, sub }); F.title.focus(); } else open(code);
+    done(adding ? 'Added to the website.' : 'Saved.', data.books.find(b => b.code === code).gone ? '' : `<a href="${SITE}#/book/${code.toLowerCase()}" target="site">See the book</a>`);
+  } catch (x) { say('#msg', x.message, true); }
+  $('#save').disabled = false; $('.panel').scrollTop = 0;
+};
+$('#remove').onclick = async () => {
+  if (!sure) { sure = true; $('#remove').textContent = 'Press again to remove it from the website'; return; }
+  try { await post('/api/remove', { code: now }); open(null); done('Removed from the website.'); } catch (x) { say('#msg', x.message, true); }
+};
+$('.views').onclick = e => { const v = e.target.dataset.view; if (v && leave()) show(v); };
+$('#catrows').onclick = e => { const b = e.target.closest('[data-cat]'); if (b && leave()) { openCat(b.dataset.cat); if (innerWidth <= 900) $('.panel').scrollIntoView(); $('#ftitle').focus({ preventScroll: true }); } };
+$('#newcat').onclick = () => { if (leave()) { openCat(null); C.name.focus(); } };
+$('#addsub').onclick = () => { $('#subs').insertAdjacentHTML('beforeend', subRow()); $('#subs').lastElementChild.firstChild.focus(); };
+$('#cform').oninput = () => { dirty = true; };
+$('#cform').onsubmit = async e => {
+  e.preventDefault(); $('#csave').disabled = true; say('#msg', 'Saving…');
+  try { const adding = !cat, name = await post('/api/category', { old: cat, name: C.name.value, native: C.native.value, lang: C.lang.value, wall: C.wall.value, mood: C.mood.value, subs: [...$('#subs').querySelectorAll('input')].map(i => ({ old: i.dataset.old, name: i.value })) });
+    openCat(name); done(adding ? 'Added. It appears on the website when it has its first book.' : 'Saved.'); } catch (x) { say('#msg', x.message, true); $('.panel').scrollTop = 0; }
+  $('#csave').disabled = false;
+};
+$('#cremove').onclick = async () => { try { await post('/api/remove-category', { name: cat }); openCat(data.categories[0]?.name); done('The category is removed.'); } catch (x) { say('#msg', x.message, true); } };
+$('#msg').onclick = async e => { if (e.target.id !== 'undo' || !leave()) return; try { await post('/api/undo', {}); fill(); view === 'cats' ? openCat(data.categories[0]?.name) : open(null); say('#msg', 'The last change is undone.'); } catch (x) { say('#msg', x.message, true); } };
+const sale = async date => { try { await post('/api/sale', { date }); showSale(); say('#salemsg', date ? 'Saved.' : 'The sale has ended.'); } catch (x) { say('#salemsg', x.message, true); } };
+$('#sale').onsubmit = e => { e.preventDefault(); if (e.target.date.value) sale(e.target.date.value); else say('#salemsg', 'Choose a date first.', true); }; $('#endsale').onclick = () => { if (confirm('End the sale now? The website will show full prices.')) sale(''); };
+const fill = () => { $('#writers').innerHTML = [...new Set(data.books.map(b => b.writer))].sort().map(w => `<option value="${esc(w)}">`).join(''); };
+addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
+if (!REAL) { $('#trial').hidden = false; $('#site').href = SITE; $('#reset').onclick = () => { if (confirm('Clear your practice changes and start again?')) { dirty = false; Demo.reset(); } }; }
+(REAL ? fetch('/api/data').then(async r => { const j = await r.json(); if (!r.ok) throw Error(j.error); return j; }) : Promise.resolve().then(() => Demo.data())).then(d => { data = d; fill(); showSale(); $('.desk').hidden = false; $('#wait').hidden = true; show('books'); }).catch(x => { $('#wait').textContent = 'The book list did not open. ' + x.message; });
+</script>
+</body>
+</html>
